@@ -151,19 +151,14 @@ Point the web server at `<run>/persist/static` and `<run>/persist/media`, and ex
 those paths from the proxy pass, or every asset is forwarded to the application and
 404s.
 
-**7. Add the CW3E header and footer.** The portal runs TethysDash as its only app, at
-`/firo_apps/`, and draws no site header or footer of its own. Apache on cw3e.ucsd.edu
-adds them, using the live header and footer from the CW3E WordPress site, so a menu change
-in WordPress reaches the portal with no redeploy. In the VirtualHost that proxies
-`/firo_apps/`:
+**7. The CW3E header and footer come from the CW3E VM.** The portal runs TethysDash as
+its only app, at `/firo_apps/`, and draws no site header or footer of its own. The web
+server on the CW3E VM wraps its pages in the CW3E site's header and footer.
 
-```apache
-Define CW3E_CHROME_DIR "/path/to/tethys_portal_firo/apptainer/apache"
-Include "${CW3E_CHROME_DIR}/cw3e-chrome.conf"
-```
-
-It needs mod_substitute, mod_filter, mod_headers and mod_alias. The comments in
-`apptainer/apache/cw3e-chrome.conf` explain what it changes on each page.
+`apptainer/apache/` is development only, and is not used on the VM. The dev proxy
+includes `cw3e-chrome.conf` to imitate the VM: it adds the live header and footer from
+cw3e.ucsd.edu and the CW3E colors (`cw3e-theme.css`), and switches TethysDash to its
+floating toolbar.
 
 ### Services the portal depends on
 

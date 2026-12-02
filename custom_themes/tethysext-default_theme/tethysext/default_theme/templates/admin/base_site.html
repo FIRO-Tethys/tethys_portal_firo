@@ -6,9 +6,8 @@
   (.../tethys_portal/templates/admin/base_site.html) ahead of django.contrib.admin,
   since TethysTemplateLoader's theme templates do not cover the admin.
 
-  The CW3E header and footer are injected by Apache on the CW3E server
-  (apptainer/apache/cw3e-chrome.js), in a shadow DOM so the CW3E site's CSS does
-  not bleed into the admin tables.
+  The CW3E header and footer come from the CW3E VM's web server (in
+  development, apptainer/apache/ imitates it).
 {% endcomment %}
 
 {% block extrastyle %}{{ block.super }}
@@ -33,7 +32,7 @@
 {% endblock %}
 
 {# Omit block.super so the default Tethys admin header ("FIRO Tethys Portal"
-   bar) and footer are not rendered under Apache's CW3E header and footer. #}
+   bar) and footer are not rendered under the CW3E header and footer. #}
 {% block header %}
   {% include "default_theme/header.html" %}
 {% endblock %}

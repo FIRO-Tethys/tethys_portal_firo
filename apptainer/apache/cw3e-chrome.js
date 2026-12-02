@@ -1,6 +1,8 @@
 /* cw3e-chrome.js -- puts the live CW3E site header and footer on a portal page.
  *
- * Apache injects this script into every portal page (cw3e-chrome.conf). It
+ * In development the dev proxy injects this script into every portal page
+ * (cw3e-chrome.conf), imitating the CW3E VM, which adds its own header and
+ * footer. It
  * fetches a page of the CW3E WordPress site, takes its header and footer and the
  * stylesheets they need, and mounts each in a shadow DOM at the top and bottom
  * of <body>. The shadow DOM keeps the site's global CSS (body, a, button, h1...)

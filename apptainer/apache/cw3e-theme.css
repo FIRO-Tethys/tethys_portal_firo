@@ -1,7 +1,7 @@
 /* cw3e-theme.css -- the FIRO portal in CW3E's colors and type.
  *
- * Apache links this into every portal page, next to cw3e-chrome.js
- * (cw3e-chrome.conf). The values are CW3E's, from the global styles of
+ * In development the dev proxy links this into every portal page, next to
+ * cw3e-chrome.js (cw3e-chrome.conf). The values are CW3E's, from the global styles of
  * https://cw3e.ucsd.edu/:
  *
  *   darker blue  #112646  header and navigation
