@@ -270,9 +270,7 @@
       {% endcomment %}
 
       {% block header %}
-      <div class="cw3e-scope">
         {% include "header.html" %}
-      </div>
         <div class="clear-header"></div>
       {% endblock %}
 
@@ -318,9 +316,7 @@
       {% endcomment %}
 
       {% block footer %}
-        <div class="cw3e-scope d-flex justify-content-center" >
-          {% include "footer.html" %}
-        </div>
+        {% include "footer.html" %}
       {% endblock %}
     {% endblock %}
 

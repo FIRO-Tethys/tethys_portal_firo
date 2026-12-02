@@ -40,7 +40,7 @@ docker compose up -d
 
 ## Deploying (production)
 
-The scripts under `apptainer/` are development tooling. Production is six steps.
+The scripts under `apptainer/` are development tooling. Production is seven steps.
 
 **1. Get the image.** Build it, or pull one CI already built.
 
@@ -150,6 +150,20 @@ No `--fakeroot` and no `--writable-tmpfs`.
 Point the web server at `<run>/persist/static` and `<run>/persist/media`, and exclude
 those paths from the proxy pass, or every asset is forwarded to the application and
 404s.
+
+**7. Add the CW3E header and footer.** The portal runs TethysDash as its only app, at
+`/firo_apps/`, and draws no site header or footer of its own. Apache on cw3e.ucsd.edu
+adds them, using the live header and footer from the CW3E WordPress site, so a menu change
+in WordPress reaches the portal with no redeploy. In the VirtualHost that proxies
+`/firo_apps/`:
+
+```apache
+Define CW3E_CHROME_DIR "/path/to/tethys_portal_firo/apptainer/apache"
+Include "${CW3E_CHROME_DIR}/cw3e-chrome.conf"
+```
+
+It needs mod_substitute, mod_filter, mod_headers and mod_alias. The comments in
+`apptainer/apache/cw3e-chrome.conf` explain what it changes on each page.
 
 ### Services the portal depends on
 

@@ -13,23 +13,14 @@ Stage: build
 
     images/firo_dash_logo.png                                                                           /build/tethysdash/tethysapp/tethysdash/public/images/tethys_dash.png
 
-    custom_themes/react/layout/App.scss                                                                 /build/tethysdash/reactapp/App.scss
-    custom_themes/react/layout/content-extra.css                                                        /build/tethysdash/reactapp/components/layout/content-extra.css
-    custom_themes/react/layout/cw3e-twentysixteen.css                                                   /build/tethysdash/reactapp/components/layout/cw3e-twentysixteen.css
-    custom_themes/react/layout/cw3eFooter.js                                                            /build/tethysdash/reactapp/components/layout/cw3eFooter.js
-    custom_themes/react/layout/cw3eHeader.js                                                            /build/tethysdash/reactapp/components/layout/cw3eHeader.js
-    custom_themes/react/layout/Header.js                                                                /build/tethysdash/reactapp/components/layout/Header.js
-    custom_themes/react/layout/styles.css                                                               /build/tethysdash/reactapp/components/layout/styles.css
-    custom_themes/react/layout/LandingPage.js                                                           /build/tethysdash/reactapp/views/LandingPage.js
-    custom_themes/react/layout/ContextMenu.js                                                           /build/tethysdash/reactapp/components/landingPage/ContextMenu.js
-    custom_themes/react/layout/TooltipButton.js                                                         /build/tethysdash/reactapp/components/buttons/TooltipButton.js
-    custom_themes/react/layout/index.html                                                               /build/tethysdash/tethysapp/tethysdash/templates/tethysdash/index.html
 
 %post
     set -eux
 
     export TETHYS_PORTAL_HOST=""
-    export TETHYS_APP_ROOT_URL="/apps/tethysdash/"
+    # Single-app mode (STANDALONE_APP in conf/portal_config.yml) serves the app
+    # at the portal root rather than under /apps/tethysdash/.
+    export TETHYS_APP_ROOT_URL="/"
     export TETHYS_PREFIX_URL="firo_apps"
     export TETHYS_LOADER_DELAY="500"
     export TETHYS_DEBUG_MODE="false"
@@ -48,7 +39,7 @@ Stage: build
 
     uv pip install --no-cache -r /build/requirements.txt
 
-    export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_TETHYSDASH="0.19.26"
+    export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_TETHYSDASH="0.20.5"
     uv pip install --no-cache /build/tethysdash
 
     uv pip install --no-cache /build/tethysdash_plugin_cnrfc

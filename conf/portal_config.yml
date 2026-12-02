@@ -50,6 +50,10 @@ settings:
     ENABLE_OPEN_PORTAL: true
     ENABLE_OPEN_SIGNUP: true
     BYPASS_TETHYS_HOME_PAGE: false
+    # Single-app mode: TethysDash is the portal, served at the portal root.
+    # Must match TETHYS_APP_ROOT_URL="/" in firo_portal.def.
+    MULTIPLE_APP_MODE: false
+    STANDALONE_APP: tethysdash
     STATIC_ROOT: /home/tethys/persist/static
     MEDIA_ROOT: /home/tethys/persist/media
     TETHYS_WORKSPACES_ROOT: /home/tethys/persist/workspaces
