@@ -5,7 +5,7 @@ The FIRO Tethys portal was developed using the [Tethys Platform](https://www.tet
 ## Checkout
 
 ```
-git clone --recursive-submodules https://github.com/FIRO-Tethys/tethys_portal_firo.git
+git clone --recurse-submodules https://github.com/FIRO-Tethys/tethys_portal_firo.git
 ```
 
 The FIROH portal can be run using `docker` or `apptainer`
