@@ -61,3 +61,22 @@
   --bs-btn-disabled-bg: var(--ts-color-action);
   --bs-btn-disabled-border-color: var(--ts-color-action);
 }
+
+/* Tethys's own pages load Bootstrap 5.1, which has no --bs-btn-* variables, and
+   their account_form.css colors .btn-primary after this file: set the colors outright. */
+body .btn-primary,
+body .btn-primary:disabled {
+  color: var(--ts-color-on-action);
+  background-color: var(--ts-color-action);
+  border-color: var(--ts-color-action);
+}
+body .btn-primary:hover,
+body .btn-primary:focus {
+  color: var(--ts-color-on-action);
+  background-color: var(--ts-color-action-hover);
+  border-color: var(--ts-color-action-hover);
+}
+body .btn-primary:active {
+  background-color: var(--ts-color-action-active);
+  border-color: var(--ts-color-action-active);
+}
