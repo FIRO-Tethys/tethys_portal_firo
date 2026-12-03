@@ -12,7 +12,7 @@ services:
     volumes:
       - ./proxy-vhost.conf:/usr/local/apache2/conf/extra/proxy-vhost.conf:ro
       - ./load-mods.conf:/usr/local/apache2/conf/extra/load-mods.conf:ro   # ← NEW
-      - ./partials/:/var/www/partials/:ro
+      - ./cw3e_wrapper/:/usr/local/apache2/cw3e_wrapper/:ro
       - ${TETHYS_PERSIST:-../../../firo-uvx-run/persist}/:/srv/tethys_persist/:ro
       - ./logs/:/usr/local/apache2/logs
 
@@ -20,10 +20,11 @@ services:
       APACHE_LOG_DIR: /usr/local/apache2/logs
       PORTAL_PORT: ${PORTAL_PORT:-8000}
 
+    # -c adds the includes at start-up; appending them to httpd.conf would add
+    # them again on every restart.
     command: >
-      sh -c 'echo "Include conf/extra/load-mods.conf"   >> conf/httpd.conf &&
-             echo "Include conf/extra/proxy-vhost.conf" >> conf/httpd.conf &&
-             httpd-foreground'
+      httpd-foreground -c "Include conf/extra/load-mods.conf"
+                       -c "Include conf/extra/proxy-vhost.conf"
 
 
   # Placeholder "app" service (unchanged)

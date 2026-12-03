@@ -97,6 +97,7 @@
       {{ tethys.bootstrap_icons.link_tag|safe }}
       <link href="{% static 'tethys_portal/css/tethys_main.min.css' %}"  rel="stylesheet" />
       <link href="{% static 'tethys_portal/css/termsandconditions.min.css' %}"  rel="stylesheet" />
+      <link href="{% static 'default_theme/css/cw3e-theme.css' %}" rel="stylesheet" />
       <style id="global-styles">
         body {
           background: {{ site_globals.background_color }};
@@ -232,7 +233,7 @@
   </head>
 
   {# Allows custom attributes to be added to the body tag #}
-  <body class="d-flex flex-column h-100 align-items-center" {% block bodytag %}{% endblock %}>
+  <body class="d-flex flex-column h-100" {% block bodytag %}{% endblock %}>
     <a href="#site-wrapper" class="skip-link">Skip to main content</a>
     <style>
       /* Skip link (WCAG 2.4.1 Bypass Blocks) — off-screen until focused. */
@@ -270,9 +271,7 @@
       {% endcomment %}
 
       {% block header %}
-      <div class="cw3e-scope">
         {% include "header.html" %}
-      </div>
         <div class="clear-header"></div>
       {% endblock %}
 
@@ -318,9 +317,7 @@
       {% endcomment %}
 
       {% block footer %}
-        <div class="cw3e-scope d-flex justify-content-center" >
-          {% include "footer.html" %}
-        </div>
+        {% include "footer.html" %}
       {% endblock %}
     {% endblock %}
 

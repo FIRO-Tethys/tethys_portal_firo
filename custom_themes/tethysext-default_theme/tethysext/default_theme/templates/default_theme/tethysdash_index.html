@@ -1,0 +1,19 @@
+{% extends "tethysdash/base.html" %}
+{% load static %}
+{% comment %}
+  The portal's TethysDash page, installed over the app's tethysdash/index.html
+  (firo_portal.def copies it into Tethys's template folder, which is searched
+  before the app's). The CW3E VM's web server adds the CW3E header and footer
+  around the page, so the app floats its controls rather than adding a bar.
+{% endcomment %}
+{% block header_mode %}floating{% endblock %}
+{% block head_extra %}
+  <link href="{% static 'default_theme/css/cw3e-theme.css' %}" rel="stylesheet" />
+  <script>
+    // Links from before the portal ran TethysDash alone point under /apps/tethysdash/.
+    (function (l) {
+      var p = l.pathname.replace(/\/apps\/tethysdash(\/|$)/, "/");
+      if (p !== l.pathname) l.replace(p + l.search + l.hash);
+    })(location);
+  </script>
+{% endblock %}

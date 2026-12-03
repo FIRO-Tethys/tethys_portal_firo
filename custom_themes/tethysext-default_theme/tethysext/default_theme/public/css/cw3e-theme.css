@@ -1,0 +1,88 @@
+/* cw3e-theme.css -- the FIRO portal in CW3E's colors and type.
+ *
+ * Linked by the TethysDash page and the portal's own pages (templates/default_theme/
+ * tethysdash_index.html and base.html).
+ * The values are CW3E's, from the global styles of
+ * https://cw3e.ucsd.edu/:
+ *
+ *   darker blue  #112646  header and navigation
+ *   medium blue  #316F89  links
+ *   orange       #B65300  buttons ("orange for white" backgrounds)
+ *   Source Sans Pro for text (their Adobe Fonts kit, imported below)
+ *
+ * TethysDash reads the --ts-* tokens (see "Theming" in its docs). The rest of
+ * the file gives the portal's own pages (sign in, account, admin), which use
+ * Tethys's Bootstrap rather than the app's, the same colors.
+ */
+@import url(https://use.typekit.net/mmf8obs.css);
+
+:root {
+  --ts-color-primary: #112646;
+  --ts-color-primary-rgb: 17, 38, 70;
+  --ts-color-on-primary: #fff;
+
+  --ts-color-action: #b65300;
+  --ts-color-action-hover: #9b4600;
+  --ts-color-action-active: #924200;
+  --ts-color-on-action: #fff;
+
+  --ts-color-link: #316f89;
+  --ts-color-link-rgb: 49, 111, 137;
+  --ts-color-link-hover: #112646;
+  --ts-color-link-hover-rgb: 17, 38, 70;
+
+  --ts-font-family: source-sans-pro, ui-sans-serif, sans-serif;
+
+  --ts-toolbar-bg: #112646;
+  --ts-toolbar-fg: #fff;
+
+  /* The portal's own pages: Tethys's Bootstrap reads these at runtime. */
+  --bs-primary: var(--ts-color-primary);
+  --bs-primary-rgb: var(--ts-color-primary-rgb);
+  --bs-link-color: var(--ts-color-link);
+  --bs-link-color-rgb: var(--ts-color-link-rgb);
+  --bs-link-hover-color: var(--ts-color-link-hover);
+  --bs-link-hover-color-rgb: var(--ts-color-link-hover-rgb);
+  --bs-body-font-family: var(--ts-font-family);
+}
+
+/* Bootstrap compiles .btn-primary's colors in rather than reading --bs-primary. */
+.btn-primary {
+  --bs-btn-color: var(--ts-color-on-action);
+  --bs-btn-bg: var(--ts-color-action);
+  --bs-btn-border-color: var(--ts-color-action);
+  --bs-btn-hover-color: var(--ts-color-on-action);
+  --bs-btn-hover-bg: var(--ts-color-action-hover);
+  --bs-btn-hover-border-color: var(--ts-color-action-hover);
+  --bs-btn-active-color: var(--ts-color-on-action);
+  --bs-btn-active-bg: var(--ts-color-action-active);
+  --bs-btn-active-border-color: var(--ts-color-action-active);
+  --bs-btn-disabled-color: var(--ts-color-on-action);
+  --bs-btn-disabled-bg: var(--ts-color-action);
+  --bs-btn-disabled-border-color: var(--ts-color-action);
+}
+
+/* Tethys's own pages load Bootstrap 5.1, which has no --bs-btn-* variables, and
+   their account_form.css colors .btn-primary after this file: set the colors outright. */
+body .btn-primary,
+body .btn-primary:disabled {
+  color: var(--ts-color-on-action);
+  background-color: var(--ts-color-action);
+  border-color: var(--ts-color-action);
+}
+body .btn-primary:hover,
+body .btn-primary:focus {
+  color: var(--ts-color-on-action);
+  background-color: var(--ts-color-action-hover);
+  border-color: var(--ts-color-action-hover);
+}
+body .btn-primary:active {
+  background-color: var(--ts-color-action-active);
+  border-color: var(--ts-color-action-active);
+}
+
+/* The CW3E site draws its own arrow on every select; a plain select keeps the
+   browser's arrow too, so it showed two. Bootstrap's .form-select sets its own. */
+select:not(.form-select) {
+  background-image: none;
+}

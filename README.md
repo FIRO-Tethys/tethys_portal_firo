@@ -5,7 +5,7 @@ The FIRO Tethys portal was developed using the [Tethys Platform](https://www.tet
 ## Checkout
 
 ```
-git clone --recursive-submodules https://github.com/FIRO-Tethys/tethys_portal_firo.git
+git clone --recurse-submodules https://github.com/FIRO-Tethys/tethys_portal_firo.git
 ```
 
 The FIROH portal can be run using `docker` or `apptainer`
@@ -40,7 +40,7 @@ docker compose up -d
 
 ## Deploying (production)
 
-The scripts under `apptainer/` are development tooling. Production is six steps.
+The scripts under `apptainer/` are development tooling. Production is seven steps.
 
 **1. Get the image.** Build it, or pull one CI already built.
 
@@ -150,6 +150,27 @@ No `--fakeroot` and no `--writable-tmpfs`.
 Point the web server at `<run>/persist/static` and `<run>/persist/media`, and exclude
 those paths from the proxy pass, or every asset is forwarded to the application and
 404s.
+
+**7. The CW3E header and footer come from the CW3E VM.** The portal runs TethysDash as
+its only app, at `/firo_apps/`, and draws no site header or footer of its own. The web
+server on the CW3E VM wraps its pages in the CW3E site's header and footer.
+
+In development, the dev proxy imitates that: `apptainer/dev/cw3e_wrapper/wrap.sh` pastes
+`head_insert.html` before `</head>`, `header.html` after `<body>` and `footer.html` before
+`</body>` on every portal page. The three files are stand-ins of our own, not CW3E's: they
+look like the CW3E header and footer and carry the page-wide CSS the CW3E site applies (body
+font and size, link colors, heading case, list and paragraph padding), so the portal's pages
+can be checked against it.
+
+The portal matches the CW3E look on its own. `firo_portal.def` installs
+`templates/default_theme/tethysdash_index.html` over TethysDash's page. That page
+switches TethysDash to its floating toolbar, so the app adds no bar under the CW3E header,
+and sends old `/firo_apps/apps/tethysdash/...` links to the same page under `/firo_apps/`.
+CW3E's colors and fonts live in one file, `public/css/cw3e-theme.css` in the theme. The
+TethysDash page and the portal's own pages (sign in, sign up, password reset) both link it.
+TethysDash reads its `--ts-*` variables, listed under "Theming" in TethysDash's
+`installation.rst`. To change a color, edit that file, build a new image and rerun step 4;
+TethysDash itself does not change.
 
 ### Services the portal depends on
 
