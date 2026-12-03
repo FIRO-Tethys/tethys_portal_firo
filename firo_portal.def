@@ -88,6 +88,7 @@ Stage: final
     custom_themes/tethysext-default_theme/tethysext/default_theme/templates/default_theme/header_gen.html /portal-overlays/header.html
     custom_themes/tethysext-default_theme/tethysext/default_theme/templates/default_theme/footer_gen.html /portal-overlays/footer.html
     custom_themes/tethysext-default_theme/tethysext/default_theme/templates/admin/base_site.html         /portal-overlays/admin_base_site.html
+    custom_themes/tethysext-default_theme/tethysext/default_theme/templates/default_theme/tethysdash_index.html /portal-overlays/tethysdash_index.html
 
 %post
     set -eux
@@ -100,6 +101,7 @@ Stage: final
     install -m 0644 /portal-overlays/header.html "${TPL}/header.html"
     install -m 0644 /portal-overlays/footer.html "${TPL}/footer.html"
     install -D -m 0644 /portal-overlays/admin_base_site.html "${TPL}/admin/base_site.html"
+    install -D -m 0644 /portal-overlays/tethysdash_index.html "${TPL}/tethysdash/index.html"
     rm -rf /portal-overlays
 
     mkdir -p "${SP}/tethysapp/tethysdash/resources"

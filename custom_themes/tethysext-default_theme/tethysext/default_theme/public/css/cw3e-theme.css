@@ -1,6 +1,8 @@
 /* cw3e-theme.css -- the FIRO portal in CW3E's colors and type.
  *
- * Not linked anywhere yet: the portal's TethysDash template is to link it. The values are CW3E's, from the global styles of
+ * Linked by the TethysDash page and the portal's own pages (templates/default_theme/
+ * tethysdash_index.html and base.html).
+ * The values are CW3E's, from the global styles of
  * https://cw3e.ucsd.edu/:
  *
  *   darker blue  #112646  header and navigation
