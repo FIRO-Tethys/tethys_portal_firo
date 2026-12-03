@@ -80,3 +80,9 @@ body .btn-primary:active {
   background-color: var(--ts-color-action-active);
   border-color: var(--ts-color-action-active);
 }
+
+/* The CW3E site draws its own arrow on every select; a plain select keeps the
+   browser's arrow too, so it showed two. Bootstrap's .form-select sets its own. */
+select:not(.form-select) {
+  background-image: none;
+}
