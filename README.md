@@ -155,10 +155,12 @@ those paths from the proxy pass, or every asset is forwarded to the application 
 its only app, at `/firo_apps/`, and draws no site header or footer of its own. The web
 server on the CW3E VM wraps its pages in the CW3E site's header and footer.
 
-`apptainer/apache/` is development only, and is not used on the VM. The dev proxy
-includes `cw3e-chrome.conf` to imitate the VM: it adds the live header and footer from
-cw3e.ucsd.edu and the CW3E colors (`cw3e-theme.css`), and switches TethysDash to its
-floating toolbar.
+In development, the dev proxy imitates that: `apptainer/dev/cw3e_wrapper/wrap.sh` pastes
+`head_insert.html` before `</head>`, `header.html` after `<body>` and `footer.html` before
+`</body>` on every portal page. The three files are stand-ins of our own, not CW3E's: they
+look like the CW3E header and footer and carry the page-wide CSS the CW3E site applies (body
+font and size, link colors, heading case, list and paragraph padding), so the portal's pages
+can be checked against it.
 
 ### Services the portal depends on
 
