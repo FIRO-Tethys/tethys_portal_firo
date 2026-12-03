@@ -162,6 +162,16 @@ look like the CW3E header and footer and carry the page-wide CSS the CW3E site a
 font and size, link colors, heading case, list and paragraph padding), so the portal's pages
 can be checked against it.
 
+The portal matches the CW3E look on its own. `firo_portal.def` installs
+`templates/default_theme/tethysdash_index.html` over TethysDash's page. That page
+switches TethysDash to its floating toolbar, so the app adds no bar under the CW3E header,
+and sends old `/firo_apps/apps/tethysdash/...` links to the same page under `/firo_apps/`.
+CW3E's colors and fonts live in one file, `public/css/cw3e-theme.css` in the theme. The
+TethysDash page and the portal's own pages (sign in, sign up, password reset) both link it.
+TethysDash reads its `--ts-*` variables, listed under "Theming" in TethysDash's
+`installation.rst`. To change a color, edit that file, build a new image and rerun step 4;
+TethysDash itself does not change.
+
 ### Services the portal depends on
 
 The portal needs **PostgreSQL with PostGIS** and **Redis**. In a migration both
