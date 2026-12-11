@@ -184,7 +184,7 @@ cmd_serve() {
   local url="http://localhost:${TETHYS_PORT}${PREFIX_URL:-}/"
   wait_http "$url" "HTTP" \
     && ok "portal serving at $url" \
-    || die "portal not serving at $url -- check $LOG_HOST and apptainer instance list"
+    || die "portal not serving at $url -- see the log files apptainer instance list --logs prints"
 }
 
 cmd_proxy() {
@@ -251,7 +251,7 @@ cmd_reload() {
     && die "DEBUG is true, so the portal runs under runserver, which has no control socket; restart instead of reloading"
 
   raw=$(gunicornc_workers) \
-    || die "no gunicorn control socket at $CTL_SOCKET_HOST; the master may have died -- check $LOG_HOST"
+    || die "no gunicorn control socket at $CTL_SOCKET_HOST; the master may have died -- see the log files apptainer instance list --logs prints"
   before=" $(printf '%s' "$raw" | pids_of)"
 
   apptainer exec "instance://$INSTANCE" "$GUNICORNC" -s "$CTL_SOCKET" -c "reload" >/dev/null 2>&1 \
