@@ -63,6 +63,15 @@ settings:
     - HTTP_X_FORWARDED_PROTO
     - https
 
+  # Django's default cookie names, set at "/" by any other Django site on the
+  # same host, reach the portal too, and sign-in then fails CSRF. Own names,
+  # scoped to the portal, keep them apart.
+  COOKIE_CONFIG:
+    CSRF_COOKIE_NAME: firo_csrftoken
+    SESSION_COOKIE_NAME: firo_sessionid
+    CSRF_COOKIE_PATH: /firo_apps/
+    SESSION_COOKIE_PATH: /firo_apps/
+
 site_settings:
   GENERAL_SETTINGS: {}
   HOME_PAGE: {}
