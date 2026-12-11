@@ -47,7 +47,10 @@ settings:
     SECURITY_EXPIRE_AFTER: 1800
 
   TETHYS_PORTAL_CONFIG:
-    ENABLE_OPEN_PORTAL: true
+    # Off: with it on, Tethys skips sign-in on its own pages and /user/ crashes for
+    # a signed-out visitor. TethysDash checks sign-in itself, so public dashboards
+    # stay public either way.
+    ENABLE_OPEN_PORTAL: false
     ENABLE_OPEN_SIGNUP: true
     BYPASS_TETHYS_HOME_PAGE: false
     # Single-app mode: TethysDash is the portal, served at the portal root.
