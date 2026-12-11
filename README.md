@@ -81,8 +81,13 @@ mkdir -p <run>/portal/keys <run>/persist/{static,media,workspaces/tethysdash} <r
 ```
 
 `<run>/portal` is `TETHYS_HOME` (the rendered config), `<run>/persist` is
-`TETHYS_PERSIST` (static, media, workspaces), `<run>/log` is the portal log.
-`persist/` can live on another filesystem; bind it wherever it actually is.
+`TETHYS_PERSIST` (static, media, workspaces), and `<run>/log` is bound but stays
+empty. `persist/` can live on another filesystem; bind it wherever it actually is.
+
+The portal's output, errors and tracebacks included, goes to Apptainer's instance
+log, in the home directory of the user who started the instance.
+`apptainer instance list --logs` prints the paths, normally
+`~/.apptainer/instances/logs/<host>/<user>/firo_portal.err` and `.out`.
 
 Replacing an existing deployment? This is the only step that carries anything over.
 **Move the existing media directory in as `<run>/persist/media`.** Media is the one
