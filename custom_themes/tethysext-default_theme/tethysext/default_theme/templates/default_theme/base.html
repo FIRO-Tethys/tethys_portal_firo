@@ -227,6 +227,15 @@
     {% block extrahead %}{% endblock %}
     {% block blockbots %}{% endblock %}
 
+    <script>
+      // Tethys sends a sign-in without ?next= to "/", outside the portal. The
+      // form posts to this URL, so give it a next that stays in the portal.
+      (function (l) {
+        if (/\/accounts\/login\/$/.test(l.pathname) && !/[?&]next=/.test(l.search))
+          history.replaceState(null, "", l.pathname + (l.search ? l.search + "&" : "?") + "next=/firo_apps/" + l.hash);
+      })(location);
+    </script>
+
     {% if has_analytical %}
     {% include "analytical_head_bottom.html" %}
     {% endif %}
