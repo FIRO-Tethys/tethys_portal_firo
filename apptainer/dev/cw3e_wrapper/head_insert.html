@@ -1,0 +1,67 @@
+<!-- Dev stand-in for the CW3E site's head tags, not CW3E's own files. It loads
+     what theirs loads that reaches the portal's pages: their fonts, jQuery, and
+     page-wide rules from their WordPress theme (same values, rewritten). -->
+<link rel="stylesheet" href="https://use.typekit.net/mmf8obs.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style id="cw3e-standin-global">
+  :root {
+    --cw3e-darker-blue: #112646; --cw3e-medium-blue: #316f89; --cw3e-orange: #b65300;
+    --cw3e-font: source-sans-pro, ui-sans-serif, sans-serif;
+    --cw3e-font-display: refrigerator-deluxe, sans-serif;
+  }
+  /* Page-wide rules on the CW3E site; on the VM they apply to every portal page. */
+  * { font-feature-settings: "tnum", "ss01" 1; }
+  :where(body) { margin: 0; }
+  body {
+    background-color: #fff; color: #000; font-family: var(--cw3e-font);
+    font-size: calc(14 / 16 * 1rem); line-height: 1.5;
+  }
+  @media (min-width: 1080px) { body { font-size: 1rem; } }
+  a:where(:not(.wp-element-button)) { color: var(--cw3e-medium-blue); text-decoration: underline; }
+  a { text-decoration-thickness: min(.078125em, 3px); text-underline-offset: .078125em; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--cw3e-font-display); font-weight: 400; text-transform: uppercase; }
+  h1, h2, h3 { font-weight: 800; }
+  h3 { color: var(--cw3e-medium-blue); text-transform: none; }
+  strong { font-weight: 600; }
+  p { box-sizing: border-box; padding-bottom: 1.25rem; }
+  ol, ul { padding-left: 1.5rem; }
+  li, ol, ul { padding-bottom: .5rem; }
+  input { accent-color: var(--cw3e-orange); }
+  ::placeholder { color: inherit; opacity: 1; }
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 0),
+                      linear-gradient(135deg, currentColor 50%, transparent 0);
+    background-position: calc(100% - 1.25em), calc(100% - .9375em);
+    background-repeat: no-repeat; background-size: .3125em .3125em, .3125em .3125em;
+  }
+
+  /* The stand-in header and footer. */
+  .cw3e-standin-header, .cw3e-standin-footer { background: var(--cw3e-darker-blue); color: #fff; }
+  .cw3e-standin-header a, .cw3e-standin-footer a { color: #fff; }
+  .cw3e-standin-band {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 12px 34px; min-height: 64px;
+  }
+  .cw3e-standin-logo { font-family: var(--cw3e-font-display); font-size: 2.5rem; font-weight: 800; text-decoration: none; }
+  .cw3e-standin-logo small { font-family: var(--cw3e-font); font-size: .875rem; font-weight: 400; opacity: .7; }
+  .cw3e-standin-utility { display: flex; gap: 1rem; }
+  .cw3e-standin-utility a {
+    background: var(--cw3e-orange); border-radius: 10px; padding: .5em 1.25em;
+    font-family: var(--cw3e-font-display); font-weight: 800; text-transform: uppercase; text-decoration: none;
+  }
+  .cw3e-standin-nav ul { display: flex; justify-content: space-between; margin: 0; padding: 0 34px; list-style: none; }
+  .cw3e-standin-nav a {
+    display: block; padding: 30px 0; font-family: var(--cw3e-font-display); font-size: 1.25rem;
+    text-transform: uppercase; text-decoration: none;
+  }
+  .cw3e-standin-menu { display: none; }
+  @media (max-width: 1079px) {
+    .cw3e-standin-utility, .cw3e-standin-nav ul { display: none; }
+    .cw3e-standin-logo { font-size: 1.75rem; }
+    .cw3e-standin-menu { display: block; background: none; border: 0; color: #fff; font: inherit; text-transform: uppercase; }
+  }
+  .cw3e-standin-footer { padding: 60px 34px 30px; }
+  .cw3e-standin-footer .cw3e-standin-cols { display: flex; flex-wrap: wrap; gap: 60px; }
+  .cw3e-standin-footer ul { list-style: none; margin: 0; padding: 0; }
+  .cw3e-standin-footer .cw3e-standin-bottom { margin-top: 40px; text-align: center; font-size: .875rem; }
+</style>

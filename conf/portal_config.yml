@@ -47,9 +47,16 @@ settings:
     SECURITY_EXPIRE_AFTER: 1800
 
   TETHYS_PORTAL_CONFIG:
-    ENABLE_OPEN_PORTAL: true
+    # Off: with it on, Tethys skips sign-in on its own pages and /user/ crashes for
+    # a signed-out visitor. TethysDash checks sign-in itself, so public dashboards
+    # stay public either way.
+    ENABLE_OPEN_PORTAL: false
     ENABLE_OPEN_SIGNUP: true
     BYPASS_TETHYS_HOME_PAGE: false
+    # Single-app mode: TethysDash is the portal, served at the portal root.
+    # Must match TETHYS_APP_ROOT_URL="/" in firo_portal.def.
+    MULTIPLE_APP_MODE: false
+    STANDALONE_APP: tethysdash
     STATIC_ROOT: /home/tethys/persist/static
     MEDIA_ROOT: /home/tethys/persist/media
     TETHYS_WORKSPACES_ROOT: /home/tethys/persist/workspaces
@@ -58,6 +65,15 @@ settings:
   SECURE_PROXY_SSL_HEADER:
     - HTTP_X_FORWARDED_PROTO
     - https
+
+  # Django's default cookie names, set at "/" by any other Django site on the
+  # same host, reach the portal too, and sign-in then fails CSRF. Own names,
+  # scoped to the portal, keep them apart.
+  COOKIE_CONFIG:
+    CSRF_COOKIE_NAME: firo_csrftoken
+    SESSION_COOKIE_NAME: firo_sessionid
+    CSRF_COOKIE_PATH: /firo_apps/
+    SESSION_COOKIE_PATH: /firo_apps/
 
 site_settings:
   GENERAL_SETTINGS: {}
