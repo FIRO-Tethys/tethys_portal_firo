@@ -20,6 +20,9 @@
     #content th a, .module th a, #changelist th a { color: #15598a !important; }
     /* Sidebar module headings: white-on-#7ec1f7 (1.93:1) → darker blue (7.4:1). */
     #content-related .module h2, #recent-actions-module h2 { background-color: #15598a !important; }
+    /* Tethys centers the page body vertically (Bootstrap my-auto), leaving a
+       blank band above short admin pages. Start it at the top. */
+    #site-wrapper { margin-top: 0 !important; }
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
