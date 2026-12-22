@@ -169,8 +169,9 @@ can be checked against it.
 
 The portal matches the CW3E look on its own. `firo_portal.def` installs
 `templates/default_theme/tethysdash_index.html` over TethysDash's page. That page
-switches TethysDash to its floating toolbar, so the app adds no bar under the CW3E header,
-and sends old `/firo_apps/apps/tethysdash/...` links to the same page under `/firo_apps/`.
+adds the CW3E theme and sends old `/firo_apps/apps/tethysdash/...` links to the same
+page under `/firo_apps/`. Leave TethysDash's `header` app setting at `none`, its default:
+`site` or `app` would draw a second header under the CW3E one.
 CW3E's colors and fonts live in one file, `public/css/cw3e-theme.css` in the theme. The
 TethysDash page and the portal's own pages (sign in, sign up, password reset) both link it.
 TethysDash reads its `--ts-*` variables, listed under "Theming" in TethysDash's
