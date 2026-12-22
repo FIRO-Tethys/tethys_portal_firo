@@ -31,7 +31,7 @@ Usage: $0 <command>
 
   dirs        create the host directories the container binds
   provision   portal-config, db migrate, publish-static, portal init.d hooks
-  valkey      start Valkey (channels and cache) on 127.0.0.1:6379
+  valkey      start Valkey (websockets) on 127.0.0.1:6379
   serve       start the instance
   proxy       start the Apache front end that serves static and media
   stop        stop the instance
@@ -110,9 +110,9 @@ check_db() {
   ok "database reachable at ${host}:${port} (${name})"
 }
 
-# Valkey carries websocket messages between workers (CHANNEL_LAYERS) and holds
-# the shared cache (CACHES). Without it the pages still load, so a missing Valkey
-# only shows up as dead progress updates and chat; check it here instead.
+# Valkey carries websocket messages between workers (CHANNEL_LAYERS). Without it
+# the pages still load, so a missing Valkey only shows up as dead progress updates
+# and chat; check it here instead.
 check_valkey() {
   local out
   out=$(in_image "$PY -c '
@@ -126,7 +126,7 @@ print(\"%s:%s\" % (h[\"host\"], h[\"port\"]))
 redis.Redis(host=h[\"host\"], port=h[\"port\"], socket_connect_timeout=3).ping()
 '" 2>/dev/null) || die "no Valkey at ${out:-the CHANNEL_LAYERS host in portal_config.yml}.
        Start it before serving ($0 valkey). Without
-       it websockets (progress updates, Live Chat) and the shared cache fail."
+       it websockets (progress updates, Live Chat) fail."
   [ "$out" = "skip" ] && return 0
   ok "valkey reachable at $out"
 }
@@ -310,7 +310,7 @@ cmd_reload() {
     || die "the new worker is not serving; the portal is DOWN. Restore portal_config.yml, then: $0 stop && $0 serve"
 }
 
-# Valkey holds only websocket messages and cache entries, so it keeps nothing on
+# Valkey holds only websocket messages, so it keeps nothing on
 # disk, and listens on loopback only.
 cmd_valkey() {
   if apptainer instance list 2>/dev/null | awk '$1=="firo_valkey"{found=1} END{exit !found}'; then

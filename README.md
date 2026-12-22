@@ -184,15 +184,13 @@ Redis-compatible server; an existing Redis works the same). In a migration both
 already exist and are reused as they are; the swap replaces the container, not the
 data.
 
-Valkey is not optional. It has two uses, both in `portal_config.yml`:
+Valkey is not optional. `CHANNEL_LAYERS` uses `channels_redis.core.RedisChannelLayer`,
+which carries websocket messages between workers: plugin progress updates and Live
+Chat. With `ASGI_PROCESSES` above 1 an in-memory layer cannot work, because a message
+published by one worker never reaches a socket held by another.
 
-- `CHANNEL_LAYERS` (database 0) uses `channels_redis.core.RedisChannelLayer`, which
-  carries websocket messages between workers: plugin progress updates and Live Chat.
-  With `ASGI_PROCESSES` above 1 an in-memory layer cannot work, because a message
-  published by one worker never reaches a socket held by another.
-- `CACHES` (database 1) is Django's cache, shared by every worker, so limits such as
-  TethysDash's image proxy rate limit count across the portal. Without it each worker
-  keeps its own in-memory cache.
+Django's cache stays in each worker's memory on purpose: the portal reads it on every
+request, so a cache on Valkey would turn a Valkey outage into a portal outage.
 
 If Valkey is unreachable the pages still load, so check it explicitly rather than
 inferring it from the pages loading; `run_portal.sh serve` does, as it does the
@@ -214,8 +212,8 @@ Start it before the portal, and again after a reboot. In development,
 Set the `TETHYS_DB_*` variables in `portal.env` to wherever Postgres runs. They are
 environment variables read at startup, not keys in `portal_config.yml`, and
 `TETHYS_DB_PASSWORD` is injected over whatever the YAML says. Valkey is the other way
-round: point `settings.CHANNEL_LAYERS.default.CONFIG.hosts` and
-`settings.CACHES.default.LOCATION` in `portal_config.yml` at its host and port.
+round: point `settings.CHANNEL_LAYERS.default.CONFIG.hosts` in `portal_config.yml` at
+its host and port.
 
 ### File ownership
 
