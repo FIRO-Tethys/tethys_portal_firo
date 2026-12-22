@@ -7,6 +7,8 @@ SIF="${SIF:-$REPO_ROOT/../firo-portal-uvx.sif}"
 RUN_ROOT="${RUN_ROOT:-$REPO_ROOT/../firo-uvx-run}"
 INSTANCE="${INSTANCE:-firo_portal}"
 ENV_FILE="${ENV_FILE:-$REPO_ROOT/../firo-uvx-portal.env}"
+VALKEY_SIF="${VALKEY_SIF:-$REPO_ROOT/../valkey.sif}"
+VALKEY_IMAGE="docker://valkey/valkey:8-alpine"
 
 TETHYS_HOME_HOST="$RUN_ROOT/portal"
 PERSIST_HOST="$RUN_ROOT/persist"
@@ -29,6 +31,7 @@ Usage: $0 <command>
 
   dirs        create the host directories the container binds
   provision   portal-config, db migrate, publish-static, portal init.d hooks
+  valkey      start Valkey (websockets) on 127.0.0.1:6379
   serve       start the instance
   proxy       start the Apache front end that serves static and media
   stop        stop the instance
@@ -36,7 +39,7 @@ Usage: $0 <command>
   destroy     stop everything and delete the run root (--yes to skip the prompt)
   status      show what is listening and whether the portal answers
 
-Env: SIF, RUN_ROOT, INSTANCE, PROXY_PORT,
+Env: SIF, RUN_ROOT, INSTANCE, PROXY_PORT, VALKEY_SIF,
      ENV_FILE      defaults beside the run root so destroy cannot delete it
      PORTAL_GROUP  group owning the bind tree (setgid; new files inherit it)
      PORTAL_UMASK  0022 world-readable (default), 0027 group-only
@@ -107,6 +110,27 @@ check_db() {
   ok "database reachable at ${host}:${port} (${name})"
 }
 
+# Valkey carries websocket messages between workers (CHANNEL_LAYERS). Without it
+# the pages still load, so a missing Valkey only shows up as dead progress updates
+# and chat; check it here instead.
+check_valkey() {
+  local out
+  out=$(in_image "$PY -c '
+import yaml, redis
+s = (yaml.safe_load(open(\"/home/tethys/portal/portal_config.yml\")) or {}).get(\"settings\") or {}
+layer = (s.get(\"CHANNEL_LAYERS\") or {}).get(\"default\") or {}
+if \"redis\" not in layer.get(\"BACKEND\", \"\").lower():
+    print(\"skip\"); raise SystemExit
+h = layer[\"CONFIG\"][\"hosts\"][0]
+print(\"%s:%s\" % (h[\"host\"], h[\"port\"]))
+redis.Redis(host=h[\"host\"], port=h[\"port\"], socket_connect_timeout=3).ping()
+'" 2>/dev/null) || die "no Valkey at ${out:-the CHANNEL_LAYERS host in portal_config.yml}.
+       Start it before serving ($0 valkey). Without
+       it websockets (progress updates, Live Chat) fail."
+  [ "$out" = "skip" ] && return 0
+  ok "valkey reachable at $out"
+}
+
 cmd_dirs() {
   log "Creating host directories"
   umask "$PORTAL_UMASK"
@@ -155,6 +179,7 @@ cmd_provision() {
 cmd_serve() {
   load_env
   check_db
+  check_valkey
   log "Starting $INSTANCE (server: ${SERVER:-gunicorn})"
 
   if [ "${SERVER:-gunicorn}" = "uvicorn" ]; then
@@ -285,6 +310,23 @@ cmd_reload() {
     || die "the new worker is not serving; the portal is DOWN. Restore portal_config.yml, then: $0 stop && $0 serve"
 }
 
+# Valkey holds only websocket messages, so it keeps nothing on
+# disk, and listens on loopback only.
+cmd_valkey() {
+  if apptainer instance list 2>/dev/null | awk '$1=="firo_valkey"{found=1} END{exit !found}'; then
+    ok "firo_valkey already running"; return 0
+  fi
+  [ -f "$VALKEY_SIF" ] || apptainer pull "$VALKEY_SIF" "$VALKEY_IMAGE"
+  apptainer instance run --env TINI_SUBREAPER=1 "$VALKEY_SIF" firo_valkey valkey-server \
+    --bind 127.0.0.1 --port 6379 --save "" --appendonly no --dir /tmp >/dev/null
+  for _ in $(seq 1 20); do
+    apptainer exec instance://firo_valkey valkey-cli ping 2>/dev/null | grep -q PONG \
+      && { ok "valkey serving on 127.0.0.1:6379"; return 0; }
+    sleep 0.5
+  done
+  die "valkey did not answer; see apptainer instance list --logs"
+}
+
 cmd_stop() {
   apptainer instance stop "$INSTANCE" >/dev/null 2>&1 || true
   ok "stopped $INSTANCE"
@@ -302,6 +344,7 @@ case "${1:-}" in
   dirs) cmd_dirs ;;
   proxy) cmd_proxy ;;
   provision) cmd_provision ;;
+  valkey) cmd_valkey ;;
   serve) cmd_serve ;;
   stop) cmd_stop ;;
   reload) cmd_reload ;;

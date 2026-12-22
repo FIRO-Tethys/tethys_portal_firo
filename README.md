@@ -107,7 +107,7 @@ Keep it outside any directory you might delete, readable only by the account tha
 runs the portal. It holds the secret key and the database password, and changing
 `TETHYS_SECRET_KEY` later invalidates every session.
 
-Postgres and Redis must already be running (see *Services the portal depends on*).
+Postgres and Valkey must already be running (see *Services the portal depends on*).
 Step 4 has no readiness wait, so `tethys db migrate` fails outright if the database
 is down.
 
@@ -179,20 +179,39 @@ TethysDash itself does not change.
 
 ### Services the portal depends on
 
-The portal needs **PostgreSQL with PostGIS** and **Redis**. In a migration both
+The portal needs **PostgreSQL with PostGIS** and **Valkey** (the open-source,
+Redis-compatible server; an existing Redis works the same). In a migration both
 already exist and are reused as they are; the swap replaces the container, not the
 data.
 
-Redis is not optional. `CHANNEL_LAYERS` uses `channels_redis.core.RedisChannelLayer`,
-which carries websocket messages between workers; with `ASGI_PROCESSES` above 1 an
-in-memory layer cannot work, because a message published by one worker never reaches
-a socket held by another. If Redis is unreachable the HTTP portal still serves
-normally and only websockets fail, so check it explicitly rather than inferring it
-from the pages loading.
+Valkey is not optional. `CHANNEL_LAYERS` uses `channels_redis.core.RedisChannelLayer`,
+which carries websocket messages between workers: plugin progress updates and Live
+Chat. With `ASGI_PROCESSES` above 1 an in-memory layer cannot work, because a message
+published by one worker never reaches a socket held by another.
+
+Django's cache stays in each worker's memory on purpose: the portal reads it on every
+request, so a cache on Valkey would turn a Valkey outage into a portal outage.
+
+If Valkey is unreachable the pages still load, so check it explicitly rather than
+inferring it from the pages loading; `run_portal.sh serve` does, as it does the
+database.
+
+Where none runs yet, run it with Apptainer beside the portal. It keeps nothing on disk
+and listens on loopback only:
+
+```bash
+apptainer pull valkey.sif docker://valkey/valkey:8-alpine
+apptainer instance run --env TINI_SUBREAPER=1 valkey.sif firo_valkey valkey-server \
+  --bind 127.0.0.1 --port 6379 --save "" --appendonly no --dir /tmp
+apptainer exec instance://firo_valkey valkey-cli ping   # PONG
+```
+
+Start it before the portal, and again after a reboot. In development,
+`apptainer/dev/scripts/run_portal.sh valkey` does the same.
 
 Set the `TETHYS_DB_*` variables in `portal.env` to wherever Postgres runs. They are
 environment variables read at startup, not keys in `portal_config.yml`, and
-`TETHYS_DB_PASSWORD` is injected over whatever the YAML says. Redis is the other way
+`TETHYS_DB_PASSWORD` is injected over whatever the YAML says. Valkey is the other way
 round: point `settings.CHANNEL_LAYERS.default.CONFIG.hosts` in `portal_config.yml` at
 its host and port.
 

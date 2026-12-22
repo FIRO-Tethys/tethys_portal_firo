@@ -10,13 +10,11 @@ services:
       - ./env/db.env
     volumes:
       - ./data/db:/var/lib/postgresql/data
-  redis:
-    image: redis:latest
+  valkey:
+    image: valkey/valkey:8-alpine
     restart: always
     networks:
       - "external"
-    ports:
-      - "6379:6379"
   web:
     image: ghcr.io/firo-tethys/tethys_portal_firo:main
     build: 
@@ -24,7 +22,7 @@ services:
     restart: always
     depends_on:
       - "db"
-      - "redis"
+      - "valkey"
     networks:
       - "internal"
       - "external"

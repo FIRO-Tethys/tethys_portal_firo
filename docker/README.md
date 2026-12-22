@@ -26,7 +26,7 @@ mkdir -p data/tethys
 3. Start supporting containers:
 
 ```
-docker compose up -d db redis
+docker compose up -d db valkey
 ```
 
 4. Start the web container:
