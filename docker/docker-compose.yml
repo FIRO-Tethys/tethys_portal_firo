@@ -15,8 +15,6 @@ services:
     restart: always
     networks:
       - "external"
-    ports:
-      - "6379:6379"
   web:
     image: ghcr.io/firo-tethys/tethys_portal_firo:main
     build: 
